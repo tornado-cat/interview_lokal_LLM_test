@@ -1,0 +1,86 @@
+
+== YAPI: Qwen/Qwen2.5-0.5B-Instruct
+katman 24, gizli boyut 896, MLP 4864, dikkat başı 14 (KV başı 2, GQA), sözlük 151936, gömme paylaşımlı: True
+  gömme     136.13 M  (27.56% temel modele göre)
+  dikkat     44.07 M  (8.92% temel modele göre)
+  mlp       313.79 M  (63.52% temel modele göre)
+  norm        0.04 M  (0.01% temel modele göre)
+  lora        8.80 M  (1.78% temel modele göre)
+LoRA: r=16, ölçek alpha/r=2.0, 168 modül
+
+== HARİTA: en çok değişen 5 (katman, modül)
+  katman 22 q_proj    3.41%
+  katman 21 gate_proj 3.31%
+  katman  0 o_proj    3.30%
+  katman 22 gate_proj 3.29%
+  katman 23 gate_proj 3.14%
+  katman ortalaması (ilk/orta/son üçte bir): [1.75, 1.85, 2.19]
+  modül ortalaması: {'q_proj': 1.89, 'k_proj': 1.61, 'v_proj': 2.06, 'o_proj': 2.34, 'gate_proj': 2.38, 'up_proj': 2.22, 'down_proj': 1.01}
+
+== ÖLÇEK: LoRA çarpanı -> tam doğru (kısa prompt)
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  8/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  16/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  24/24
+  x0.0: 0%
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  8/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  16/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  24/24
+  x0.25: 0%
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  8/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  16/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  24/24
+  x0.5: 4%
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  8/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  16/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  24/24
+  x0.75: 42%
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  8/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  16/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  24/24
+  x1.0: 50%
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  8/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  16/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  24/24
+  x1.5: 50%
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  8/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  16/24
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  24/24
+  x2.0: 0%
+
+== DİKKAT: mesaj: "Ciao, 2 latte di tonno all'olio, 3 latte di pelati e 2 sacchi di patatine surgelate. Anzi, di pomodori pelati mettine 2 invece di 3. entro sabato."
+  satır '3 latte di pelati' -> doğru miktar 2; sorgu token '":'
+  base model (LoRA off): ikinci yarı katmanlarda en çok bakılan:
+    0.180  'olio, [3] latte'
+    0.133  'ce di [3]. ent'
+    0.074  'ati e [2] sacchi'
+    0.055  'tine [2] invece'
+    0.041  ' 2 inve[ce] di '
+  fine-tuned (LoRA on): ikinci yarı katmanlarda en çok bakılan:
+    0.319  'tine [2] invece'
+    0.077  'ce di [3]. ent'
+    0.045  ' mettine[ ]2 inve'
+    0.038  ' di 3[.] entro'
+    0.034  'ine 2[ inve]ce di'
+
+PNG'ler: ['attention_map.png', 'lora_heatmap.png', 'lora_scale_sweep.png', 'loss_curve.png']

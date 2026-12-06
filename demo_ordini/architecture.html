@@ -1,0 +1,141 @@
+<!-- Mimari sekmesi: app.py bu parçayı sayfaya gömer. data-l="it" / data-l="en" blokları dil anahtarıyla gösterilir. -->
+<div class=card>
+  <h2><span data-l=it>Come funziona</span><span data-l=en>How it works</span></h2>
+  <p class=meta data-l=it>Tutto gira su questa macchina: nessun cloud, i messaggi dei clienti non escono dall'azienda.</p>
+  <p class=meta data-l=en>Everything runs on this machine: no cloud, customer messages never leave the company.</p>
+
+  <h3><span data-l=it>1. In servizio (ogni messaggio)</span><span data-l=en>1. Serving (every message)</span></h3>
+  <div class=akis>
+    <div class=kutu><b data-l=it>Messaggio del cliente</b><b data-l=en>Customer message</b><small>WhatsApp / e-mail</small></div><i>→</i>
+    <div class=kutu><b>app.py</b><small data-l=it>interfaccia web, porta __PORT__</small><small data-l=en>web UI, port __PORT__</small></div><i>→</i>
+    <div class=kutu><b>ordine.py</b><small data-l=it>costruisce il prompt breve (~108 token)</small><small data-l=en>builds the short prompt (~108 tokens)</small></div><i>→</i>
+    <div class="kutu model"><b>llama-server</b><small>Qwen2.5-0.5B + LoRA · GGUF q8_0 · 531 MB</small><small data-l=it>output vincolato dallo schema JSON</small><small data-l=en>output constrained by the JSON schema</small></div><i>→</i>
+    <div class=kutu><b>dogrula()</b><small data-l=it>verifica codici, unità, quantità; calcola la data</small><small data-l=en>checks codes, units, quantities; computes the date</small></div><i>→</i>
+    <div class="kutu son"><b data-l=it>Ordine strutturato</b><b data-l=en>Structured order</b><small data-l=it>da confermare da una persona</small><small data-l=en>for a person to confirm</small></div>
+  </div>
+  <p class=meta>LLM: <code>__API__</code> · <span data-l=it>prompt breve</span><span data-l=en>short prompt</span>: <code>__KISA__</code></p>
+
+  <h3><span data-l=it>2. Addestramento (una volta, quando cambia il catalogo)</span><span data-l=en>2. Training (once, when the catalog changes)</span></h3>
+  <div class=akis>
+    <div class=kutu><b>catalog.csv</b><small data-l=it>20 prodotti + ordini abituali</small><small data-l=en>20 products + usual orders</small></div><i>→</i>
+    <div class=kutu><b>generate_data.py</b><small data-l=it>1.500 messaggi sintetici + 150 di test</small><small data-l=en>1,500 synthetic messages + 150 test</small></div><i>→</i>
+    <div class="kutu model"><b>train.py</b><small data-l=it>LoRA r=16 · 376 passi · 491 s · RTX 4060 8 GB</small><small data-l=en>LoRA r=16 · 376 steps · 491 s · RTX 4060 8 GB</small></div><i>→</i>
+    <div class=kutu><b>evaluate.py</b><small data-l=it>batteria di test</small><small data-l=en>test battery</small></div><i>→</i>
+    <div class=kutu><b>merge_lora.py</b><small data-l=it>unisce LoRA ai pesi</small><small data-l=en>merges LoRA into the weights</small></div><i>→</i>
+    <div class="kutu son"><b>convert_hf_to_gguf</b><small>llama.cpp → GGUF q8_0</small></div>
+  </div>
+</div>
+
+<div class=card>
+  <h2><span data-l=it>In numeri</span><span data-l=en>At a glance</span></h2>
+  <div class=kpi>
+    <div><b>12/12</b><small><span data-l=it>messaggi scritti a mano corretti (modello + validatore)</span><span data-l=en>hand-written messages fully correct (model + validator)</span></small></div>
+    <div><b>95%</b><small><span data-l=it>messaggi sintetici di test corretti (n=60)</span><span data-l=en>synthetic test messages fully correct (n=60)</span></small></div>
+    <div><b>~108</b><small><span data-l=it>token di prompt invece di ~1.320</span><span data-l=en>prompt tokens instead of ~1,320</span></small></div>
+    <div><b>0,6 s</b><small><span data-l=it>per messaggio, in locale</span><span data-l=en>per message, local</span></small></div>
+    <div><b>8 min</b><small><span data-l=it>di addestramento su una GPU portatile da 8 GB</span><span data-l=en>of training on an 8 GB laptop GPU</span></small></div>
+  </div>
+</div>
+
+<div class=card>
+  <h2><span data-l=it>Componenti</span><span data-l=en>Components</span></h2>
+  <table>
+    <tr><th data-l=it>Componente</th><th data-l=en>Component</th><th data-l=it>Ruolo</th><th data-l=en>Role</th></tr>
+    <tr><td><code>generate_data.py</code></td><td><span data-l=it>Genera coppie messaggio/JSON dal catalogo reale: errori di battitura, abbreviazioni, correzioni ("anzi"), "il solito", date relative, prodotti fuori catalogo, quantità mancanti. Nessun dato reale dei clienti.</span><span data-l=en>Generates message/JSON pairs from the real catalog: typos, abbreviations, corrections ("anzi"), "il solito", relative dates, off-catalog products, missing quantities. No real customer data.</span></td></tr>
+    <tr><td><code>train.py</code></td><td><span data-l=it>Ciclo LoRA scritto a mano; la loss è calcolata solo sui token della risposta.</span><span data-l=en>Hand-written LoRA loop; the loss is computed only on the answer tokens.</span></td></tr>
+    <tr><td><code>evaluate.py</code></td><td><span data-l=it>Confronta modello base + prompt lungo con modello addestrato + prompt breve, su due set di test.</span><span data-l=en>Compares base model + long prompt with fine-tuned model + short prompt, on two test sets.</span></td></tr>
+    <tr><td><code>analyze_weights.py</code></td><td><span data-l=it>Analisi dei pesi: dove sono cambiati, scala della LoRA, attenzione su una correzione.</span><span data-l=en>Weight analysis: where they changed, LoRA scale, attention on a correction.</span></td></tr>
+    <tr><td><code>llama-server</code></td><td><span data-l=it>llama.cpp, API compatibile OpenAI. Sostituibile con Ollama o MLX su Apple Silicon cambiando solo <code>LLM_API</code>.</span><span data-l=en>llama.cpp, OpenAI-compatible API. Can be replaced by Ollama or MLX on Apple Silicon by changing only <code>LLM_API</code>.</span></td></tr>
+    <tr><td><code>ordine.py</code></td><td><span data-l=it>Prompt, chiamata al modello, validazione. Lo stesso prompt breve è usato in addestramento e in servizio.</span><span data-l=en>Prompt, model call, validation. The same short prompt is used in training and in serving.</span></td></tr>
+    <tr><td><code>run_tests.py</code></td><td><span data-l=it>12 messaggi scritti a mano, data fissa 2026-12-07, risultati ripetibili.</span><span data-l=en>12 hand-written messages, fixed date 2026-12-07, repeatable results.</span></td></tr>
+  </table>
+</div>
+
+<div class=card>
+  <h2><span data-l=it>Scelte di progetto</span><span data-l=en>Design decisions</span></h2>
+  <ol class=kararlar>
+    <li><b data-l=it>Il catalogo nei pesi, non nel prompt.</b><b data-l=en>Catalog in the weights, not in the prompt.</b>
+      <span data-l=it>Prompt da ~1.320 a ~108 token. Costo: se il catalogo cambia, si riaddestra (~8 minuti).</span>
+      <span data-l=en>Prompt from ~1,320 to ~108 tokens. Cost: when the catalog changes, retrain (~8 minutes).</span></li>
+    <li><b data-l=it>Un'unica definizione del prompt.</b><b data-l=en>One prompt definition.</b>
+      <span data-l=it>Addestramento e servizio usano la stessa funzione: niente differenze nascoste.</span>
+      <span data-l=en>Training and serving use the same function: no hidden mismatch.</span></li>
+    <li><b data-l=it>Formato vincolato in decodifica.</b><b data-l=en>Format constrained at decoding.</b>
+      <span data-l=it>Lo schema JSON diventa una grammatica: il modello non può produrre JSON non valido.</span>
+      <span data-l=en>The JSON schema becomes a grammar: the model cannot produce invalid JSON.</span></li>
+    <li><b data-l=it>Non fidarsi del modello.</b><b data-l=en>Never trust the model.</b>
+      <span data-l=it>Il codice verifica ogni codice prodotto sul catalogo; i prodotti sconosciuti vanno a una persona.</span>
+      <span data-l=en>Code checks every product code against the catalog; unknown products go to a person.</span></li>
+    <li><b data-l=it>Backend dietro un'API standard.</b><b data-l=en>Backend behind a standard API.</b>
+      <span data-l=it>llama.cpp oggi, Ollama o MLX domani: è una configurazione, non codice.</span>
+      <span data-l=en>llama.cpp today, Ollama or MLX tomorrow: configuration, not code.</span></li>
+    <li><b data-l=it>Il calendario lo fa il codice.</b><b data-l=en>Code does the calendar.</b>
+      <span data-l=it>Il modello riconosce "per giovedì", ma sbaglia il calcolo (date giuste nel 73% dei casi). <code>tarih_coz()</code> calcola la data dal messaggio: 100%.</span>
+      <span data-l=en>The model recognises "per giovedì" but miscalculates (dates right in 73% of cases). <code>tarih_coz()</code> computes the date from the message: 100%.</span></li>
+    <li><b data-l=it>Insegnare anche i messaggi senza ordine.</b><b data-l=en>Teach messages without an order too.</b>
+      <span data-l=it>La prima versione rispondeva a "Buongiorno" con l'ordine abituale. Ora 103 esempi su 1.500 sono saluti o ringraziamenti con ordine vuoto, e due test (T11, T12) lo controllano.</span>
+      <span data-l=en>The first version answered "Buongiorno" with the usual order. Now 103 of 1,500 examples are greetings or thank-yous with an empty order, and two tests (T11, T12) check it.</span></li>
+    <li><b data-l=it>Misurare modello e sistema separatamente.</b><b data-l=en>Measure model and system separately.</b>
+      <span data-l=it>Ogni risposta è valutata due volte: grezza e dopo il validatore.</span>
+      <span data-l=en>Every answer is scored twice: raw and after the validator.</span></li>
+  </ol>
+</div>
+
+<div class=card>
+  <h2><span data-l=it>Risultati misurati</span><span data-l=en>Measured results</span></h2>
+  <div class=lejant><span><i class=ham></i><span data-l=it>solo modello</span><span data-l=en>raw model</span></span><span><i class=dog></i><span data-l=it>modello + validatore</span><span data-l=en>model + validator</span></span></div>
+  <div class=cubuklar role=img aria-label="Fully correct. Base synthetic 3% raw, 5% with validator. Base hand-written 1/12 and 3/12. Fine-tuned synthetic 62% and 95%. Fine-tuned hand-written 7/12 and 12/12.">
+    <div class=satir><div class=etiket><span data-l=it>Base, sintetici (n=60)</span><span data-l=en>Base, synthetic (n=60)</span></div><div class=izler>
+      <div class=iz title="3%"><i class=ham style="width:3%"></i><em>3%</em></div>
+      <div class=iz title="5%"><i class=dog style="width:5%"></i><em>5%</em></div></div></div>
+    <div class=satir><div class=etiket><span data-l=it>Base, scritti a mano (n=12)</span><span data-l=en>Base, hand-written (n=12)</span></div><div class=izler>
+      <div class=iz title="1/12"><i class=ham style="width:8.3%"></i><em>1/12</em></div>
+      <div class=iz title="3/12"><i class=dog style="width:25%"></i><em>3/12</em></div></div></div>
+    <div class=satir><div class=etiket><span data-l=it>LoRA, sintetici (n=60)</span><span data-l=en>LoRA, synthetic (n=60)</span></div><div class=izler>
+      <div class=iz title="62%"><i class=ham style="width:62%"></i><em>62%</em></div>
+      <div class=iz title="95%"><i class=dog style="width:95%"></i><em>95%</em></div></div></div>
+    <div class=satir><div class=etiket><span data-l=it>LoRA, scritti a mano (n=12)</span><span data-l=en>LoRA, hand-written (n=12)</span></div><div class=izler>
+      <div class=iz title="7/12"><i class=ham style="width:58.3%"></i><em>7/12</em></div>
+      <div class=iz title="12/12"><i class=dog style="width:100%"></i><em>12/12</em></div></div></div>
+    <div class=eksen><span>0%</span><span>50%</span><span>100%</span></div>
+  </div>
+  <p class=meta><span data-l=it>Percentuale di messaggi completamente corretti (prodotti, quantità, data, domanda). Tabella completa sotto.</span><span data-l=en>Share of messages fully correct (products, quantities, date, question). Full table below.</span></p>
+  <table>
+    <tr><th>Modello / Model</th><th>Test</th><th data-l=it>Tutto corretto, solo modello</th><th data-l=en>Fully correct, raw model</th><th data-l=it>Tutto corretto, con validatore</th><th data-l=en>Fully correct, with validator</th><th>Prompt token</th></tr>
+    <tr><td><span data-l=it>Qwen2.5-0.5B, prompt lungo, senza addestramento</span><span data-l=en>Qwen2.5-0.5B, long prompt, no fine-tuning</span></td><td><span data-l=it>sintetici</span><span data-l=en>synthetic</span>, n=60</td><td>3%</td><td>5%</td><td>1320</td></tr>
+    <tr><td><span data-l=it>Qwen2.5-0.5B, prompt lungo, senza addestramento</span><span data-l=en>Qwen2.5-0.5B, long prompt, no fine-tuning</span></td><td><span data-l=it>scritti a mano</span><span data-l=en>hand-written</span>, n=12</td><td>1/12</td><td>3/12</td><td>1352</td></tr>
+    <tr><td><span data-l=it>Qwen2.5-0.5B + LoRA, prompt breve</span><span data-l=en>Qwen2.5-0.5B + LoRA, short prompt</span></td><td><span data-l=it>sintetici</span><span data-l=en>synthetic</span>, n=60</td><td>62%</td><td><b>95%</b></td><td>108</td></tr>
+    <tr><td><span data-l=it>Qwen2.5-0.5B + LoRA, prompt breve</span><span data-l=en>Qwen2.5-0.5B + LoRA, short prompt</span></td><td><span data-l=it>scritti a mano</span><span data-l=en>hand-written</span>, n=12</td><td>7/12</td><td><b>12/12</b></td><td>140</td></tr>
+    <tr><td><span data-l=it>Stesso modello, GGUF in llama-server</span><span data-l=en>Same model, GGUF in llama-server</span></td><td><span data-l=it>scritti a mano</span><span data-l=en>hand-written</span>, n=12</td><td>–</td><td><b>12/12</b></td><td>140</td></tr>
+  </table>
+  <p class=meta data-l=it>Il validatore corregge soprattutto le date (calcolate dal codice), le domande mancanti e i codici inventati. Addestrati 8,8 M parametri (1,75% del modello), 1.500 esempi, 491 s. Risposta: 0,2–1,1 s per messaggio (media 0,6 s).</p>
+  <p class=meta data-l=en>The validator mainly fixes dates (computed by code), missing questions and invented codes. 8.8 M parameters trained (1.75% of the model), 1,500 examples, 491 s. Response: 0.2–1.1 s per message (average 0.6 s).</p>
+</div>
+
+<div class=card>
+  <h2><span data-l=it>Dentro l'addestramento e i pesi</span><span data-l=en>Inside the training and the weights</span></h2>
+  <div class=gorseller>
+    <figure><img src="/gorsel/loss_curve.png" alt="Loss" loading=lazy><figcaption><b>Loss</b><span data-l=it>La loss scende da 1,69 a 0,004 in 376 passi (491 s). La validazione su 40 messaggi non visti (arancione) segue l'addestramento.</span><span data-l=en>Loss falls from 1.69 to 0.004 in 376 steps (491 s). Validation on 40 unseen messages (orange) follows training.</span></figcaption></figure>
+    <figure><img src="/gorsel/lora_heatmap.png" alt="LoRA ΔW" loading=lazy><figcaption><b>LoRA ΔW</b><span data-l=it>Dove sono cambiati i pesi. Le modifiche maggiori sono negli ultimi strati (strato 22 q_proj 3,4%, 21 gate_proj 3,3%); down_proj cambia meno (1,0%). Il primo terzo cambia in media 1,75%, l'ultimo 2,19%.</span><span data-l=en>Where the weights changed. The largest changes are in the last layers (layer 22 q_proj 3.4%, 21 gate_proj 3.3%); down_proj changes least (1.0%). The first third changes 1.75% on average, the last third 2.19%.</span></figcaption></figure>
+    <figure><img src="/gorsel/lora_scale_sweep.png" alt="LoRA scale" loading=lazy><figcaption><b>LoRA scale</b><span data-l=it>Moltiplicando l'adattatore: a 0 (modello base) 0%, al valore addestrato 50% (modello grezzo, 24 messaggi), a 2 di nuovo 0%. La capacità viene dall'adattatore e ha un punto di lavoro preciso.</span><span data-l=en>Scaling the adapter: at 0 (base model) 0%, at the trained value 50% (raw model, 24 messages), at 2 back to 0%. The skill comes from the adapter and has a clear operating point.</span></figcaption></figure>
+    <figure><img src="/gorsel/attention_map.png" alt="Attention" loading=lazy><figcaption><b>Attention</b><span data-l=it>Messaggio: “… 3 latte di pelati … Anzi, di pomodori pelati mettine 2 invece di 3”. Mentre scrive la quantità, il modello addestrato guarda soprattutto il “2” corretto (0,32 dell'attenzione nel messaggio); il modello base guarda il “3” originale (0,18).</span><span data-l=en>Message: “… 3 latte di pelati … Anzi, di pomodori pelati mettine 2 invece di 3”. While writing the quantity, the fine-tuned model looks mostly at the corrected “2” (0.32 of its attention in the message); the base model looks at the original “3” (0.18).</span></figcaption></figure>
+  </div>
+</div>
+
+<div class=card>
+  <h2><span data-l=it>Perché un modello da 0,5B</span><span data-l=en>Why a 0.5B model</span></h2>
+  <p data-l=it>Hardware disponibile: un portatile con GPU da 8 GB. Il modello 0,5B si addestra in circa 8 minuti; un 7B richiede circa 8 GB anche compresso a 4 bit, con circa 6,7 GB liberi. La pipeline non dipende dalla dimensione: su Apple Silicon con 32 GB o più (MLX / Ollama) si rilancia la stessa batteria di test su modelli più grandi e si sceglie il più piccolo che raggiunge l'accuratezza richiesta.</p>
+  <p data-l=en>Available hardware: one laptop with an 8 GB GPU. The 0.5B model trains in about 8 minutes; a 7B needs about 8 GB even at 4-bit, with about 6.7 GB free. The pipeline does not depend on model size: on Apple Silicon with 32 GB or more (MLX / Ollama) the same test battery is run on bigger models and the smallest one that reaches the target accuracy is chosen.</p>
+</div>
+
+<div class=card>
+  <h2><span data-l=it>Limiti noti</span><span data-l=en>Known limits</span></h2>
+  <table>
+    <tr><th data-l=it>Limite</th><th data-l=en>Limit</th><th data-l=it>Soluzione prevista</th><th data-l=en>Planned fix</th></tr>
+    <tr><td><span data-l=it>Il modello inventa codici per prodotti sconosciuti ("VIR-RED" per "vino rosso")</span><span data-l=en>Model invents codes for unknown products ("VIR-RED" for "vino rosso")</span></td><td><span data-l=it>Il validatore li rimuove già; più esempi fuori catalogo nei dati</span><span data-l=en>Validator already removes them; more off-catalog examples in the data</span></td></tr>
+    <tr><td><span data-l=it>Il calcolo date conosce solo giorni italiani, domani/dopodomani e g/m</span><span data-l=en>Date resolver knows only Italian weekdays, domani/dopodomani and d/m</span></td><td><span data-l=it>Estendere le regole con i messaggi reali</span><span data-l=en>Extend the rules with real messages</span></td></tr>
+    <tr><td><span data-l=it>Test sintetici dallo stesso generatore</span><span data-l=en>Synthetic tests from the same generator</span></td><td><span data-l=it>Set di test con messaggi reali anonimizzati</span><span data-l=en>Test set of real, anonymised messages</span></td></tr>
+    <tr><td><span data-l=it>Un solo addestramento per configurazione</span><span data-l=en>One training run per configuration</span></td><td><span data-l=it>Ripetere con più seed e misurare la varianza</span><span data-l=en>Repeat with several seeds and measure variance</span></td></tr>
+    <tr><td><span data-l=it>Il catalogo cambia → riaddestrare</span><span data-l=en>Catalog changes → retrain</span></td><td><span data-l=it>Riaddestramento automatico o recupero delle righe di catalogo nel prompt</span><span data-l=en>Automatic retraining, or retrieve catalog rows into the prompt</span></td></tr>
+  </table>
+</div>

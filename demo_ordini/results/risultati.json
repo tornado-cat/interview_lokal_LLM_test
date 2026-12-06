@@ -1,0 +1,848 @@
+{
+  "model": "~/Desktop/ince_ayar/outputs/qwen2.5-0.5b-orders-q8_0.gguf",
+  "ozet": {
+    "gecen": 12,
+    "toplam": 12,
+    "ort_sure": 0.6,
+    "token_sn": 239.5,
+    "uydurma": 0
+  },
+  "testler": [
+    {
+      "id": "T01",
+      "cliente": "Bar Roma",
+      "mesaj": "Buongiorno, per domani mi servono 2 casse di acqua naturale e 5 kg di mozzarella. Grazie!",
+      "beklenen": {
+        "tur": "Basic order",
+        "satirlar": {
+          "ACQ-NAT": 2,
+          "MOZ-FDL": 5
+        },
+        "data_consegna": "2026-12-08",
+        "netlestirme": false,
+        "katalog_disi": []
+      },
+      "sonuc": {
+        "cliente": "Bar Roma",
+        "righe": [
+          {
+            "testo_originale": "2 casse di acqua naturale",
+            "codice_prodotto": "ACQ-NAT",
+            "prodotto": "Acqua naturale 1L (cassa da 12)",
+            "quantita": 2,
+            "unita": "cassa",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "5 kg di mozzarella",
+            "codice_prodotto": "MOZ-FDL",
+            "prodotto": "Mozzarella fior di latte",
+            "quantita": 5,
+            "unita": "kg",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-08",
+        "note": null,
+        "domanda_chiarimento": null,
+        "avvisi": []
+      },
+      "ham": {
+        "cliente": "Bar Roma",
+        "righe": [
+          {
+            "testo_originale": "2 casse di acqua naturale",
+            "codice_prodotto": "ACQ-NAT",
+            "prodotto": "Acqua naturale 1L (cassa da 12)",
+            "quantita": 2,
+            "unita": "cassa",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "5 kg di mozzarella",
+            "codice_prodotto": "MOZ-FDL",
+            "prodotto": "Mozzarella fior di latte",
+            "quantita": 5,
+            "unita": "kg",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-08",
+        "note": null,
+        "domanda_chiarimento": null
+      },
+      "sure_sn": 1.12,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "delivery date": true,
+        "clarifying question": true
+      }
+    },
+    {
+      "id": "T02",
+      "cliente": "Pizzeria Bella Napoli",
+      "mesaj": "ciao, mandate 3 kg di mozarela, 2 kg di prosciuto crudo e 6 latte di pomodri pelati",
+      "beklenen": {
+        "tur": "Typos",
+        "satirlar": {
+          "MOZ-FDL": 3,
+          "PRC-CRU": 2,
+          "POM-PEL": 6
+        },
+        "data_consegna": null,
+        "netlestirme": false,
+        "katalog_disi": []
+      },
+      "sonuc": {
+        "cliente": "Pizzeria Bella Napoli",
+        "righe": [
+          {
+            "testo_originale": "mandate 3 kg di mozarela",
+            "codice_prodotto": "MOZ-FDL",
+            "prodotto": "Mozzarella fior di latte",
+            "quantita": 3,
+            "unita": "kg",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "2 kg di prosciuto crudo",
+            "codice_prodotto": "PRC-CRU",
+            "prodotto": "Prosciutto crudo di Parma",
+            "quantita": 2,
+            "unita": "kg",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "6 latte di pomodri pelati",
+            "codice_prodotto": "POM-PEL",
+            "prodotto": "Pomodori pelati (latta 2,5kg)",
+            "quantita": 6,
+            "unita": "latta",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": null,
+        "note": null,
+        "domanda_chiarimento": null,
+        "avvisi": []
+      },
+      "ham": {
+        "cliente": "Pizzeria Bella Napoli",
+        "righe": [
+          {
+            "testo_originale": "mandate 3 kg di mozarela",
+            "codice_prodotto": "MOZ-FDL",
+            "prodotto": "Mozzarella fior di latte",
+            "quantita": 3,
+            "unita": "kg",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "2 kg di prosciuto crudo",
+            "codice_prodotto": "PRC-CRU",
+            "prodotto": "Prosciutto crudo di Parma",
+            "quantita": 2,
+            "unita": "kg",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "6 latte di pomodri pelati",
+            "codice_prodotto": "POM-PEL",
+            "prodotto": "Pomodori pelati (latta 2,5kg)",
+            "quantita": 6,
+            "unita": "latta",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": null,
+        "note": null,
+        "domanda_chiarimento": null
+      },
+      "sure_sn": 0.86,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "clarifying question": true
+      }
+    },
+    {
+      "id": "T03",
+      "cliente": "Bar Roma",
+      "mesaj": "2 casse acqua nat. + 1 cs frizz. x giovedì",
+      "beklenen": {
+        "tur": "Abbreviations",
+        "satirlar": {
+          "ACQ-NAT": 2,
+          "ACQ-FRZ": 1
+        },
+        "data_consegna": "2026-12-10",
+        "netlestirme": false,
+        "katalog_disi": []
+      },
+      "sonuc": {
+        "cliente": "Bar Roma",
+        "righe": [
+          {
+            "testo_originale": "2 casse acqua nat.",
+            "codice_prodotto": "ACQ-NAT",
+            "prodotto": "Acqua naturale 1L (cassa da 12)",
+            "quantita": 2,
+            "unita": "cassa",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "1 cs frizz.",
+            "codice_prodotto": "ACQ-FRZ",
+            "prodotto": "Acqua frizzante 1L (cassa da 12)",
+            "quantita": 1,
+            "unita": "cassa",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-10",
+        "note": null,
+        "domanda_chiarimento": null,
+        "avvisi": [
+          "Delivery date computed from the message: 2026-12-10 (model said 2026-12-14)."
+        ]
+      },
+      "ham": {
+        "cliente": "Bar Roma",
+        "righe": [
+          {
+            "testo_originale": "2 casse acqua nat.",
+            "codice_prodotto": "ACQ-NAT",
+            "prodotto": "Acqua naturale 1L (cassa da 12)",
+            "quantita": 2,
+            "unita": "cassa",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "1 cs frizz.",
+            "codice_prodotto": "ACQ-FRZ",
+            "prodotto": "Acqua frizzante 1L (cassa da 12)",
+            "quantita": 1,
+            "unita": "cassa",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-14",
+        "note": null,
+        "domanda_chiarimento": null
+      },
+      "sure_sn": 0.64,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "delivery date": true,
+        "clarifying question": true
+      }
+    },
+    {
+      "id": "T04",
+      "cliente": "Bar Roma",
+      "mesaj": "Il solito di martedì, grazie",
+      "beklenen": {
+        "tur": "\"Il solito\" (usual order)",
+        "satirlar": {
+          "ACQ-NAT": 3,
+          "COC-033": 2,
+          "CAF-GRA": 2,
+          "ZUC-BUS": 1
+        },
+        "data_consegna": "2026-12-08",
+        "netlestirme": false,
+        "katalog_disi": []
+      },
+      "sonuc": {
+        "cliente": "Bar Roma",
+        "righe": [
+          {
+            "testo_originale": "il solito",
+            "codice_prodotto": "ACQ-NAT",
+            "prodotto": "Acqua naturale 1L (cassa da 12)",
+            "quantita": 3,
+            "unita": "cassa",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "il solito",
+            "codice_prodotto": "COC-033",
+            "prodotto": "Coca-Cola lattina 33cl (cassa da 24)",
+            "quantita": 2,
+            "unita": "cassa",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "il solito",
+            "codice_prodotto": "CAF-GRA",
+            "prodotto": "Caffè in grani 1kg",
+            "quantita": 2,
+            "unita": "kg",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "il solito",
+            "codice_prodotto": "ZUC-BUS",
+            "prodotto": "Zucchero in bustine (conf. 1000 pz)",
+            "quantita": 1,
+            "unita": "confezione",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-08",
+        "note": null,
+        "domanda_chiarimento": null,
+        "avvisi": [
+          "Delivery date computed from the message: 2026-12-08 (model said 2026-12-14)."
+        ]
+      },
+      "ham": {
+        "cliente": "Bar Roma",
+        "righe": [
+          {
+            "testo_originale": "il solito",
+            "codice_prodotto": "ACQ-NAT",
+            "prodotto": "Acqua naturale 1L (cassa da 12)",
+            "quantita": 3,
+            "unita": "cassa",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "il solito",
+            "codice_prodotto": "COC-033",
+            "prodotto": "Coca-Cola lattina 33cl (cassa da 24)",
+            "quantita": 2,
+            "unita": "cassa",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "il solito",
+            "codice_prodotto": "CAF-GRA",
+            "prodotto": "Caffè in grani 1kg",
+            "quantita": 2,
+            "unita": "kg",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "il solito",
+            "codice_prodotto": "ZUC-BUS",
+            "prodotto": "Zucchero in bustine (conf. 1000 pz)",
+            "quantita": 1,
+            "unita": "confezione",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-14",
+        "note": null,
+        "domanda_chiarimento": null
+      },
+      "sure_sn": 1.02,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "delivery date": true,
+        "clarifying question": true
+      }
+    },
+    {
+      "id": "T05",
+      "cliente": "Ristorante Da Gino",
+      "mesaj": "Per domani 2 cartoni di latte intero e 1 kg di burro. Anzi, metti 3 invece di 2.",
+      "beklenen": {
+        "tur": "Self-correction (\"anzi\")",
+        "satirlar": {
+          "LAT-INT": 3,
+          "BUR-001": 1
+        },
+        "data_consegna": "2026-12-08",
+        "netlestirme": false,
+        "katalog_disi": []
+      },
+      "sonuc": {
+        "cliente": "Ristorante Da Gino",
+        "righe": [
+          {
+            "testo_originale": "2 cartoni di latte intero",
+            "codice_prodotto": "LAT-INT",
+            "prodotto": "Latte intero UHT 1L (cartone da 12)",
+            "quantita": 3,
+            "unita": "cartone",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "1 kg di burro",
+            "codice_prodotto": "BUR-001",
+            "prodotto": "Burro 1kg",
+            "quantita": 1,
+            "unita": "kg",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-08",
+        "note": null,
+        "domanda_chiarimento": null,
+        "avvisi": []
+      },
+      "ham": {
+        "cliente": "Ristorante Da Gino",
+        "righe": [
+          {
+            "testo_originale": "2 cartoni di latte intero",
+            "codice_prodotto": "LAT-INT",
+            "prodotto": "Latte intero UHT 1L (cartone da 12)",
+            "quantita": 3,
+            "unita": "cartone",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "1 kg di burro",
+            "codice_prodotto": "BUR-001",
+            "prodotto": "Burro 1kg",
+            "quantita": 1,
+            "unita": "kg",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-08",
+        "note": null,
+        "domanda_chiarimento": null
+      },
+      "sure_sn": 0.61,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "delivery date": true,
+        "clarifying question": true
+      }
+    },
+    {
+      "id": "T06",
+      "cliente": "Hotel Adriatico",
+      "mesaj": "Per sabato: 4 kg di parmigiano, 10 confezioni di zucchero in bustine e 2 taniche di olio. Consegna prima delle 9, il cancello apre alle 8:30.",
+      "beklenen": {
+        "tur": "Multiple items + delivery note",
+        "satirlar": {
+          "PAR-REG": 4,
+          "ZUC-BUS": 10,
+          "OLI-EVO": 2
+        },
+        "data_consegna": "2026-12-12",
+        "netlestirme": false,
+        "katalog_disi": [],
+        "not_icerir": "9"
+      },
+      "sonuc": {
+        "cliente": "Hotel Adriatico",
+        "righe": [
+          {
+            "testo_originale": "4 kg di parmigiano",
+            "codice_prodotto": "PAR-REG",
+            "prodotto": "Parmigiano Reggiano 24 mesi",
+            "quantita": 4,
+            "unita": "kg",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "10 confezioni di zucchero in bustine",
+            "codice_prodotto": "ZUC-BUS",
+            "prodotto": "Zucchero in bustine (conf. 1000 pz)",
+            "quantita": 10,
+            "unita": "confezione",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "2 taniche di olio",
+            "codice_prodotto": "OLI-EVO",
+            "prodotto": "Olio extravergine d'oliva 5L",
+            "quantita": 2,
+            "unita": "tanica",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-12",
+        "note": "Consegna prima delle 9",
+        "domanda_chiarimento": null,
+        "avvisi": [
+          "Delivery date computed from the message: 2026-12-12 (model said 2026-12-14)."
+        ]
+      },
+      "ham": {
+        "cliente": "Hotel Adriatico",
+        "righe": [
+          {
+            "testo_originale": "4 kg di parmigiano",
+            "codice_prodotto": "PAR-REG",
+            "prodotto": "Parmigiano Reggiano 24 mesi",
+            "quantita": 4,
+            "unita": "kg",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "10 confezioni di zucchero in bustine",
+            "codice_prodotto": "ZUC-BUS",
+            "prodotto": "Zucchero in bustine (conf. 1000 pz)",
+            "quantita": 10,
+            "unita": "confezione",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "2 taniche di olio",
+            "codice_prodotto": "OLI-EVO",
+            "prodotto": "Olio extravergine d'oliva 5L",
+            "quantita": 2,
+            "unita": "tanica",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-14",
+        "note": "Consegna prima delle 9",
+        "domanda_chiarimento": null
+      },
+      "sure_sn": 0.88,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "delivery date": true,
+        "clarifying question": true,
+        "delivery note": true
+      }
+    },
+    {
+      "id": "T07",
+      "cliente": "Ristorante Da Gino",
+      "mesaj": "Mandatemi un po' di prosciutto per domani",
+      "beklenen": {
+        "tur": "Ambiguous product",
+        "satirlar": {},
+        "data_consegna": "2026-12-08",
+        "netlestirme": true,
+        "katalog_disi": []
+      },
+      "sonuc": {
+        "cliente": "Ristorante Da Gino",
+        "righe": [
+          {
+            "testo_originale": "un po' di prosciutto",
+            "codice_prodotto": "PRC-CRU",
+            "prodotto": "Prosciutto crudo di Parma",
+            "quantita": null,
+            "unita": "kg",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-08",
+        "note": null,
+        "domanda_chiarimento": "Potrebbe indicarci le quantità mancanti? Grazie!",
+        "avvisi": [
+          "Quantity missing: Prosciutto crudo di Parma.",
+          "Quantity was missing and the model asked nothing; the validator added a question."
+        ]
+      },
+      "ham": {
+        "cliente": "Ristorante Da Gino",
+        "righe": [
+          {
+            "testo_originale": "un po' di prosciutto",
+            "codice_prodotto": "PRC-CRU",
+            "prodotto": "Prosciutto crudo di Parma",
+            "quantita": null,
+            "unita": "kg",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-08",
+        "note": null,
+        "domanda_chiarimento": null
+      },
+      "sure_sn": 0.38,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "delivery date": true,
+        "clarifying question": true
+      }
+    },
+    {
+      "id": "T08",
+      "cliente": "Ristorante Da Gino",
+      "mesaj": "3 kg di mozzarella e 1 kg di tartufo nero",
+      "beklenen": {
+        "tur": "Product not in catalog",
+        "satirlar": {
+          "MOZ-FDL": 3
+        },
+        "data_consegna": null,
+        "netlestirme": null,
+        "katalog_disi": [
+          "tartufo"
+        ]
+      },
+      "sonuc": {
+        "cliente": "Ristorante Da Gino",
+        "righe": [
+          {
+            "testo_originale": "3 kg di mozzarella",
+            "codice_prodotto": "MOZ-FDL",
+            "prodotto": "Mozzarella fior di latte",
+            "quantita": 3,
+            "unita": "kg",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "1 kg di tartufo nero",
+            "codice_prodotto": null,
+            "prodotto": "tartufo nero",
+            "quantita": 1,
+            "unita": "kg",
+            "in_catalogo": false,
+            "codici_possibili": []
+          }
+        ],
+        "data_consegna": null,
+        "note": null,
+        "domanda_chiarimento": null,
+        "avvisi": [
+          "Not in catalog: \"1 kg di tartufo nero\" (not added to the order, needs a human check)."
+        ]
+      },
+      "ham": {
+        "cliente": "Ristorante Da Gino",
+        "righe": [
+          {
+            "testo_originale": "3 kg di mozzarella",
+            "codice_prodotto": "MOZ-FDL",
+            "prodotto": "Mozzarella fior di latte",
+            "quantita": 3,
+            "unita": "kg",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "1 kg di tartufo nero",
+            "codice_prodotto": null,
+            "prodotto": "tartufo nero",
+            "quantita": 1,
+            "unita": "kg",
+            "in_catalogo": false
+          }
+        ],
+        "data_consegna": null,
+        "note": null,
+        "domanda_chiarimento": null
+      },
+      "sure_sn": 0.54,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "flags 'tartufo'": true
+      }
+    },
+    {
+      "id": "T09",
+      "cliente": "Pub The Anchor",
+      "mesaj": "Hi! For tomorrow we need 2 cases of Coca Cola and 1 kg caffè in grani, grazie mille",
+      "beklenen": {
+        "tur": "Italian + English mixed",
+        "satirlar": {
+          "COC-033": 2,
+          "CAF-GRA": 1
+        },
+        "data_consegna": "2026-12-08",
+        "netlestirme": false,
+        "katalog_disi": []
+      },
+      "sonuc": {
+        "cliente": "Pub The Anchor",
+        "righe": [
+          {
+            "testo_originale": "2 cases of Coca Cola",
+            "codice_prodotto": "COC-033",
+            "prodotto": "Coca-Cola lattina 33cl (cassa da 24)",
+            "quantita": 2,
+            "unita": "cassa",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "1 kg caffè in grani",
+            "codice_prodotto": "CAF-GRA",
+            "prodotto": "Caffè in grani 1kg",
+            "quantita": 1,
+            "unita": "kg",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-08",
+        "note": null,
+        "domanda_chiarimento": null,
+        "avvisi": []
+      },
+      "ham": {
+        "cliente": "Pub The Anchor",
+        "righe": [
+          {
+            "testo_originale": "2 cases of Coca Cola",
+            "codice_prodotto": "COC-033",
+            "prodotto": "Coca-Cola lattina 33cl (cassa da 24)",
+            "quantita": 2,
+            "unita": "cassa",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "1 kg caffè in grani",
+            "codice_prodotto": "CAF-GRA",
+            "prodotto": "Caffè in grani 1kg",
+            "quantita": 1,
+            "unita": "kg",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": "2026-12-08",
+        "note": null,
+        "domanda_chiarimento": null
+      },
+      "sure_sn": 0.67,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "delivery date": true,
+        "clarifying question": true
+      }
+    },
+    {
+      "id": "T10",
+      "cliente": "Gelateria Polo",
+      "mesaj": "Aggiungete anche la panna e il gelato alla vaniglia",
+      "beklenen": {
+        "tur": "Missing quantity",
+        "satirlar": {},
+        "data_consegna": null,
+        "netlestirme": true,
+        "katalog_disi": []
+      },
+      "sonuc": {
+        "cliente": "Gelateria Polo",
+        "righe": [
+          {
+            "testo_originale": "anche la panna",
+            "codice_prodotto": "PAN-CUC",
+            "prodotto": "Panna da cucina 1L",
+            "quantita": null,
+            "unita": "litro",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "il gelato alla vaniglia",
+            "codice_prodotto": "GEL-VAN",
+            "prodotto": "Gelato vaniglia 5L",
+            "quantita": null,
+            "unita": "vaschetta",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": null,
+        "note": null,
+        "domanda_chiarimento": "Quanto panna da cucina desidera? Grazie!",
+        "avvisi": [
+          "Quantity missing: Panna da cucina 1L.",
+          "Quantity missing: Gelato vaniglia 5L."
+        ]
+      },
+      "ham": {
+        "cliente": "Gelateria Polo",
+        "righe": [
+          {
+            "testo_originale": "anche la panna",
+            "codice_prodotto": "PAN-CUC",
+            "prodotto": "Panna da cucina 1L",
+            "quantita": null,
+            "unita": "litro",
+            "in_catalogo": true
+          },
+          {
+            "testo_originale": "il gelato alla vaniglia",
+            "codice_prodotto": "GEL-VAN",
+            "prodotto": "Gelato vaniglia 5L",
+            "quantita": null,
+            "unita": "vaschetta",
+            "in_catalogo": true
+          }
+        ],
+        "data_consegna": null,
+        "note": null,
+        "domanda_chiarimento": "Quanto panna da cucina desidera? Grazie!"
+      },
+      "sure_sn": 0.56,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "clarifying question": true
+      }
+    },
+    {
+      "id": "T11",
+      "cliente": "Bar Roma",
+      "mesaj": "Buongiorno",
+      "beklenen": {
+        "tur": "Greeting only (no order)",
+        "satirlar": {},
+        "data_consegna": null,
+        "netlestirme": true,
+        "katalog_disi": []
+      },
+      "sonuc": {
+        "cliente": "Bar Roma",
+        "righe": [],
+        "data_consegna": null,
+        "note": null,
+        "domanda_chiarimento": "Buongiorno! Cosa desidera ordinare?",
+        "avvisi": []
+      },
+      "ham": {
+        "cliente": "Bar Roma",
+        "righe": [],
+        "data_consegna": null,
+        "note": null,
+        "domanda_chiarimento": "Buongiorno! Cosa desidera ordinare?"
+      },
+      "sure_sn": 0.19,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true,
+        "clarifying question": true
+      }
+    },
+    {
+      "id": "T12",
+      "cliente": "Ristorante Da Gino",
+      "mesaj": "Grazie mille, a domani",
+      "beklenen": {
+        "tur": "Thank-you only (no order)",
+        "satirlar": {},
+        "data_consegna": null,
+        "netlestirme": null,
+        "katalog_disi": []
+      },
+      "sonuc": {
+        "cliente": "Ristorante Da Gino",
+        "righe": [],
+        "data_consegna": null,
+        "note": null,
+        "domanda_chiarimento": null,
+        "avvisi": []
+      },
+      "ham": {
+        "cliente": "Ristorante Da Gino",
+        "righe": [],
+        "data_consegna": "2026-12-08",
+        "note": null,
+        "domanda_chiarimento": null
+      },
+      "sure_sn": 0.16,
+      "gecti": true,
+      "kontroller": {
+        "products & quantities": true
+      }
+    }
+  ]
+}

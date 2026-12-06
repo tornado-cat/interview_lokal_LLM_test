@@ -1,0 +1,10 @@
+cihaz: cuda, dtype: torch.bfloat16, torch 2.7.0+cu118
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+train: 1500 örnek, en uzun 587 token
+adım 1/40  kayıp 2.3810  lr 2.00e-04  1s
+adım 10/40  kayıp 0.4615  lr 1.79e-04  10s
+adım 20/40  kayıp 0.1880  lr 1.08e-04  18s
+adım 30/40  kayıp 0.1613  lr 3.23e-05  28s
+adım 40/40  kayıp 0.0661  lr 0.00e+00  36s
+  doğrulama kaybı: 0.1151
+bitti: 38s, ilk kayıp 2.3810, son 10 ort. 0.0918 -> ~\Desktop\ince_ayar\cikti\lora

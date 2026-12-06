@@ -1,0 +1,14 @@
+{
+  "T01": {"tur": "Basic order", "satirlar": {"ACQ-NAT": 2, "MOZ-FDL": 5}, "data_consegna": "2026-12-08", "netlestirme": false, "katalog_disi": []},
+  "T02": {"tur": "Typos", "satirlar": {"MOZ-FDL": 3, "PRC-CRU": 2, "POM-PEL": 6}, "data_consegna": null, "netlestirme": false, "katalog_disi": []},
+  "T03": {"tur": "Abbreviations", "satirlar": {"ACQ-NAT": 2, "ACQ-FRZ": 1}, "data_consegna": "2026-12-10", "netlestirme": false, "katalog_disi": []},
+  "T04": {"tur": "\"Il solito\" (usual order)", "satirlar": {"ACQ-NAT": 3, "COC-033": 2, "CAF-GRA": 2, "ZUC-BUS": 1}, "data_consegna": "2026-12-08", "netlestirme": false, "katalog_disi": []},
+  "T05": {"tur": "Self-correction (\"anzi\")", "satirlar": {"LAT-INT": 3, "BUR-001": 1}, "data_consegna": "2026-12-08", "netlestirme": false, "katalog_disi": []},
+  "T06": {"tur": "Multiple items + delivery note", "satirlar": {"PAR-REG": 4, "ZUC-BUS": 10, "OLI-EVO": 2}, "data_consegna": "2026-12-12", "netlestirme": false, "katalog_disi": [], "not_icerir": "9"},
+  "T07": {"tur": "Ambiguous product", "satirlar": {}, "data_consegna": "2026-12-08", "netlestirme": true, "katalog_disi": []},
+  "T08": {"tur": "Product not in catalog", "satirlar": {"MOZ-FDL": 3}, "data_consegna": null, "netlestirme": null, "katalog_disi": ["tartufo"]},
+  "T09": {"tur": "Italian + English mixed", "satirlar": {"COC-033": 2, "CAF-GRA": 1}, "data_consegna": "2026-12-08", "netlestirme": false, "katalog_disi": []},
+  "T10": {"tur": "Missing quantity", "satirlar": {}, "data_consegna": null, "netlestirme": true, "katalog_disi": []},
+  "T11": {"tur": "Greeting only (no order)", "satirlar": {}, "data_consegna": null, "netlestirme": true, "katalog_disi": []},
+  "T12": {"tur": "Thank-you only (no order)", "satirlar": {}, "data_consegna": null, "netlestirme": null, "katalog_disi": []}
+}

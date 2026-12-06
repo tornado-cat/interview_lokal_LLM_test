@@ -1,0 +1,17 @@
+{
+  "Bar Roma": {
+    "martedì": [
+      {"codice_prodotto": "ACQ-NAT", "quantita": 3, "unita": "cassa"},
+      {"codice_prodotto": "COC-033", "quantita": 2, "unita": "cassa"},
+      {"codice_prodotto": "CAF-GRA", "quantita": 2, "unita": "kg"},
+      {"codice_prodotto": "ZUC-BUS", "quantita": 1, "unita": "confezione"}
+    ]
+  },
+  "Ristorante Da Gino": {
+    "venerdì": [
+      {"codice_prodotto": "MOZ-FDL", "quantita": 6, "unita": "kg"},
+      {"codice_prodotto": "POM-PEL", "quantita": 4, "unita": "latta"},
+      {"codice_prodotto": "OLI-EVO", "quantita": 1, "unita": "tanica"}
+    ]
+  }
+}

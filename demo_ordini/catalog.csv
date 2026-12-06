@@ -1,0 +1,21 @@
+codice,prodotto,categoria,unita,sinonimi
+ACQ-NAT,Acqua naturale 1L (cassa da 12),Bevande,cassa,acqua nat|naturale|acqua liscia|nat.
+ACQ-FRZ,Acqua frizzante 1L (cassa da 12),Bevande,cassa,frizzante|frizz|acqua gas|gassata
+COC-033,Coca-Cola lattina 33cl (cassa da 24),Bevande,cassa,coca|coca cola|coke
+BIR-MOR,Birra Moretti 33cl (cartone da 24),Bevande,cartone,moretti|birra
+CAF-GRA,Caffè in grani 1kg,Caffetteria,kg,caffè|caffe|coffee beans|grani
+ZUC-BUS,Zucchero in bustine (conf. 1000 pz),Caffetteria,confezione,zucchero|bustine|sugar
+LAT-INT,Latte intero UHT 1L (cartone da 12),Latticini,cartone,latte|latte intero|milk
+PAN-CUC,Panna da cucina 1L,Latticini,litro,panna|cream
+BUR-001,Burro 1kg,Latticini,kg,burro|butter
+MOZ-FDL,Mozzarella fior di latte,Latticini,kg,mozzarella|mozza|fior di latte|mozarela
+PAR-REG,Parmigiano Reggiano 24 mesi,Formaggi,kg,parmigiano|parmesan|grana
+PRC-CRU,Prosciutto crudo di Parma,Salumi,kg,crudo|parma
+PRC-COT,Prosciutto cotto alta qualità,Salumi,kg,cotto
+SAL-MIL,Salame Milano,Salumi,kg,salame
+POM-PEL,"Pomodori pelati (latta 2,5kg)",Conserve,latta,pelati|pomodori|pomodoro
+TON-OLI,"Tonno all'olio (latta 1,7kg)",Conserve,latta,tonno|tuna
+OLI-EVO,Olio extravergine d'oliva 5L,Oli,tanica,olio|evo|olio extravergine
+FAR-00,Farina 00 (sacco 25kg),Farine,sacco,farina|flour
+PAT-SUR,"Patatine fritte surgelate 2,5kg",Surgelati,sacco,patatine|patate fritte|fries
+GEL-VAN,Gelato vaniglia 5L,Surgelati,vaschetta,gelato|vaniglia

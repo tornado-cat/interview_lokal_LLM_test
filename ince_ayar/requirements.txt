@@ -1,0 +1,7 @@
+# PyTorch ayrı kurulur (CUDA sürümüne göre), README'ye bak
+transformers==4.55.2
+peft==0.14.0
+accelerate==1.10.0
+matplotlib==3.10.0
+numpy==1.26.4
+safetensors>=0.5

@@ -1,0 +1,8 @@
+# Model ağırlıkları repoya girmez: train.py / merge_lora.py ile yeniden üretilir
+ince_ayar/outputs/lora/
+ince_ayar/outputs/merged/
+*.gguf
+*.safetensors
+__pycache__/
+.env
+demo_ordini/yedek/

@@ -1,0 +1,14 @@
+# Test mesajları. Biçim: ID | Müşteri | Mesaj
+# Testlerde "bugün" sabit: 2026-12-07 (Pazartesi), sonuçlar tekrarlanabilir olsun diye.
+T01 | Bar Roma | Buongiorno, per domani mi servono 2 casse di acqua naturale e 5 kg di mozzarella. Grazie!
+T02 | Pizzeria Bella Napoli | ciao, mandate 3 kg di mozarela, 2 kg di prosciuto crudo e 6 latte di pomodri pelati
+T03 | Bar Roma | 2 casse acqua nat. + 1 cs frizz. x giovedì
+T04 | Bar Roma | Il solito di martedì, grazie
+T05 | Ristorante Da Gino | Per domani 2 cartoni di latte intero e 1 kg di burro. Anzi, metti 3 invece di 2.
+T06 | Hotel Adriatico | Per sabato: 4 kg di parmigiano, 10 confezioni di zucchero in bustine e 2 taniche di olio. Consegna prima delle 9, il cancello apre alle 8:30.
+T07 | Ristorante Da Gino | Mandatemi un po' di prosciutto per domani
+T08 | Ristorante Da Gino | 3 kg di mozzarella e 1 kg di tartufo nero
+T09 | Pub The Anchor | Hi! For tomorrow we need 2 cases of Coca Cola and 1 kg caffè in grani, grazie mille
+T10 | Gelateria Polo | Aggiungete anche la panna e il gelato alla vaniglia
+T11 | Bar Roma | Buongiorno
+T12 | Ristorante Da Gino | Grazie mille, a domani
