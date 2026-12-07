@@ -74,10 +74,10 @@ figure img{width:100%;border:1px solid #e7e7e7;border-radius:8px;background:#fff
 const L={
  en:{baslik:'Customer order message → JSON',rozet:'🔒 Local LLM · no cloud · data stays in-house',musteri:'Customer',mesaj:'Message (WhatsApp / e-mail)',
   gonder:'Parse order',bos:'The result will appear here.',okuyor:'The local model is reading…',urun:'Product',kod:'Code',miktar:'Qty',birim:'Unit',
-  disarida:'(not in catalog)',teslim:'Delivery',yok:'not given',not:'Note',soru:'Question back to the customer',hata:'Error',sekme_mimari:'Architecture'},
+  disarida:'(not in catalog)',belirsiz:'(ambiguous)',teslim:'Delivery',yok:'not given',not:'Note',soru:'Question back to the customer',hata:'Error',sekme_mimari:'Architecture'},
  it:{baslik:'Messaggio d’ordine del cliente → JSON',rozet:'🔒 LLM locale · niente cloud · i dati restano in azienda',musteri:'Cliente',mesaj:'Messaggio (WhatsApp / e-mail)',
   gonder:'Analizza ordine',bos:'Il risultato apparirà qui.',okuyor:'Il modello locale sta leggendo…',urun:'Prodotto',kod:'Codice',miktar:'Qtà',birim:'Unità',
-  disarida:'(non in catalogo)',teslim:'Consegna',yok:'non indicata',not:'Nota',soru:'Domanda da fare al cliente',hata:'Errore',sekme_mimari:'Architettura'}};
+  disarida:'(non in catalogo)',belirsiz:'(ambiguo)',teslim:'Consegna',yok:'non indicata',not:'Nota',soru:'Domanda da fare al cliente',hata:'Errore',sekme_mimari:'Architettura'}};
 let D=localStorage.getItem('dil')||'en', son=null;
 const t=k=>L[D][k];
 function dil(d){D=d;localStorage.setItem('dil',d);document.documentElement.lang=d;document.body.dataset.dil=d;
@@ -98,7 +98,7 @@ async function vai(){
 }
 function ciz(d){
     const o=document.getElementById('o'), x=d.sonuc; let h=`<table><tr><th>${t('urun')}</th><th>${t('kod')}</th><th>${t('miktar')}</th><th>${t('birim')}</th></tr>`;
-    for(const r of x.righe){h+=`<tr><td>${esc(r.prodotto)}${r.in_catalogo?'':` <span class=no>${t('disarida')}</span>`}</td><td>${esc(r.codice_prodotto||'—')}</td><td>${esc(r.quantita??'?')}</td><td>${esc(r.unita||'')}</td></tr>`}
+    for(const r of x.righe){h+=`<tr><td>${esc(r.prodotto)}${r.in_catalogo?'':` <span class=no>${t(r.ambiguo?'belirsiz':'disarida')}</span>`}</td><td>${esc(r.codice_prodotto||'—')}</td><td>${esc(r.quantita??'?')}</td><td>${esc(r.unita||'')}</td></tr>`}
     h+='</table>';
     h+=`<p>📅 ${t('teslim')}: <b>${esc(x.data_consegna||t('yok'))}</b> · 👤 ${esc(x.cliente)}</p>`;
     if(x.note) h+=`<p>📝 ${t('not')}: ${esc(x.note)}</p>`;

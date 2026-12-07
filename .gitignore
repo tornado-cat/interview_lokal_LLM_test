@@ -6,3 +6,4 @@ ince_ayar/outputs/merged/
 __pycache__/
 .env
 demo_ordini/yedek/
+.venv/

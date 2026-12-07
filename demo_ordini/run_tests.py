@@ -50,7 +50,10 @@ def puanla(sonuc, beklenen):
             for s in sonuc.get("righe", [])
         )
     if beklenen.get("not_icerir"):
-        kontroller["delivery note"] = beklenen["not_icerir"] in (sonuc.get("note") or "")
+        parcalar = beklenen["not_icerir"] if isinstance(beklenen["not_icerir"], list) else [beklenen["not_icerir"]]
+        kontroller["delivery note"] = all(p in (sonuc.get("note") or "") for p in parcalar)
+    if beklenen.get("domanda_icerir"):
+        kontroller["question text"] = beklenen["domanda_icerir"] in (sonuc.get("domanda_chiarimento") or "")
     return all(kontroller.values()), kontroller
 
 
@@ -76,7 +79,9 @@ def rapor_yaz(kayitlar, model, ozet):
             if s.get("data_consegna"):
                 model_metin += f"<br>📅 {html.escape(str(s['data_consegna']))}"
             for r in s.get("righe", []):
-                if not r.get("in_catalogo"):
+                if r.get("ambiguo"):
+                    model_metin += f"<br>❔ ambiguous: “{html.escape(r.get('testo_originale') or '')}” ({', '.join(r.get('codici_possibili', []))})"
+                elif not r.get("in_catalogo"):
                     model_metin += f"<br>⚠️ not in catalog: “{html.escape(r.get('testo_originale') or r.get('prodotto', ''))}”"
             if s.get("domanda_chiarimento"):
                 model_metin += f"<br>❓ “{html.escape(s['domanda_chiarimento'])}”"

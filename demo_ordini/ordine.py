@@ -9,7 +9,9 @@ import json
 import os
 import re
 import time
+import unicodedata
 import urllib.error
+from difflib import SequenceMatcher
 import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
@@ -158,12 +160,105 @@ def tarih_coz(mesaj, bugun):
     return None
 
 
+ESLESME_ESIGI = 0.8  # salmone~salame 0.77 geçmesin; en zayıf doğru eşleşme mozarela~mozzarella 0.89
+SIPARISSIZ_SORU = "Non abbiamo trovato un ordine nel messaggio. Cosa desidera ordinare?"
+# Ürün olmayan kelimeler: miktar, birim, bağlaç, fiil, gün. Her iki tarafta (mesaj ve katalog) atılır.
+DOLGU = set("""di del della dei delle da in con per alla alle al all il la lo le gli un una uno e ed anche ancora
+kg chili chilo cassa casse cs cartone cartoni latta latte lattina lattine conf confezione confezioni pz pezzi
+tanica taniche litro litri sacco sacchi vaschetta vaschette bottiglia bottiglie cases case of and the some
+mandate mandatemi mandare servono serve metti mettine mettete aggiungete grazie mille per domani dopodomani
+solito sempre come""".split()) | {unicodedata.normalize("NFKD", g).encode("ascii", "ignore").decode() for g in GUNLER}
+NOT_KALIBI = re.compile(r"\d{1,2}[:.]\d{2}|\b(alle|prima delle|dopo le|entro le) \d{1,2}\b|cancello|retro|magazzino|chiamate", re.I)
+COGUL = {"kg": "kg"}  # "E quanti kg?"; diğer birimlerde cinsiyet riski var, genel kalıp kullanılır
+
+
+def _kelimeler(metin):
+    """Küçük harf, aksansız, sadece harf; dolgu ve 3 harften kısa kelimeler atılır."""
+    duz = unicodedata.normalize("NFKD", (metin or "").lower()).encode("ascii", "ignore").decode()
+    return [w for w in re.findall(r"[a-z]+", duz) if len(w) >= 3 and w not in DOLGU]
+
+
+def _benzerlik(kelime, adaylar):
+    """Kelimenin aday kelimelere en iyi benzerliği; kısaltma ("frizz", "nat") ön ek olarak tam sayılır."""
+    return max((1.0 if a.startswith(kelime) else SequenceMatcher(None, kelime, a).ratio() for a in adaylar), default=0.0)
+
+
+def _urun_kelimeleri(r):
+    return set(_kelimeler(r["prodotto"] + " " + r["sinonimi"].replace("|", " ")))
+
+
+def _kisa_ad(prodotto):
+    """'Panna da cucina 1L' -> 'panna da cucina': parantez ve sayılı kısım atılır."""
+    ad = re.sub(r"\(.*?\)", "", prodotto)
+    return " ".join(w for w in ad.split() if not re.search(r"\d", w)).lower()
+
+
+def belirsiz_gruplar(katalog):
+    """Adının ilk kelimesi aynı olan ürünler: {"prosciutto": ["PRC-CRU", "PRC-COT"], "acqua": [...]}."""
+    gruplar = {}
+    for k, r in katalog.items():
+        gruplar.setdefault(_kelimeler(r["prodotto"])[0], []).append(k)
+    return {bas: kodlar for bas, kodlar in gruplar.items() if len(kodlar) > 1}
+
+
+def belirsizlik(metin, katalog, gruplar):
+    """Satır sadece ortak baş kelimeyi içeriyor ve ayırt edici kelime (crudo/cotto...) yoksa grubu döndürür."""
+    kelimeler = _kelimeler(metin)
+    for bas, kodlar in gruplar.items():
+        if not any(SequenceMatcher(None, w, bas).ratio() >= ESLESME_ESIGI for w in kelimeler):
+            continue
+        ayirt = set().union(*(_urun_kelimeleri(katalog[k]) for k in kodlar)) - {bas}
+        if not any(_benzerlik(w, ayirt) >= ESLESME_ESIGI for w in kelimeler if w != bas):
+            return bas, kodlar
+    return None
+
+
+def yanlis_eslesme(metin, r):
+    """Satırdaki ürün kelimeleri seçilen kodun adına/eş anlamlılarına benzemiyorsa o kelimeleri döndürür."""
+    kelimeler = _kelimeler(metin)
+    if not kelimeler:  # sadece birim/miktar kaldıysa karar veremeyiz, modele bırak
+        return None
+    hedef = _urun_kelimeleri(r)
+    return None if max(_benzerlik(w, hedef) for w in kelimeler) >= ESLESME_ESIGI else " ".join(kelimeler)
+
+
+def not_cikar(mesaj, model_notu):
+    """Saat, kapı, depo vb. geçen cümle parçalarını nota ekler; birbirini içeren parçalar tekrar edilmez."""
+    parcalar = [model_notu] if model_notu else []
+    for p in re.split(r"(?<=[.!?;])\s+|,\s+", mesaj or ""):
+        p = p.strip(" .!?;")
+        if p and NOT_KALIBI.search(p):
+            parcalar.append(p)
+    tekil = [p for i, p in enumerate(parcalar)
+             if not any(j != i and p.lower() in q.lower() and (len(q) > len(p) or j < i) for j, q in enumerate(parcalar))]
+    return "; ".join(tekil) or None
+
+
 def dogrula(sonuc, katalog, mesaj=None, bugun=None):
     """Model çıktısını kodla kontrol eder. Modele körü körüne güvenmeyiz."""
-    uyarilar = []
+    uyarilar, sorular = [], []
+    gruplar = belirsiz_gruplar(katalog)
     for s in sonuc.get("righe", []):
         kod = s.get("codice_prodotto")
-        if kod and kod not in katalog:
+        metin = s.get("testo_originale") or ""
+        solito = bool(re.search(r"solito|come sempre", metin, re.I))  # müşteri geçmişinden gelir, kelime kontrolü yok
+        grup = None if solito else belirsizlik(metin, katalog, gruplar)
+        yanlis = None if solito or grup or not kod or kod not in katalog else yanlis_eslesme(metin, katalog[kod])
+        if grup:
+            bas, kodlar = grup
+            secenekler = " o ".join(_kisa_ad(katalog[k]["prodotto"]).split(" ", 1)[1].split()[0] for k in kodlar)
+            soru = f"{bas.capitalize()} {secenekler}?"
+            if s.get("quantita") is None:
+                birimler = {katalog[k]["unita"] for k in kodlar}
+                soru += f" E quanti {COGUL[birimler.pop()]}?" if len(birimler) == 1 and birimler <= set(COGUL) else " E in che quantità?"
+            sorular.append(soru)
+            uyarilar.append(f"Ambiguous product: '{metin}' could be {' or '.join(kodlar)}; code removed, asking the customer.")
+            s["codice_prodotto"], s["in_catalogo"], s["codici_possibili"], s["ambiguo"] = None, False, kodlar, True
+            s["prodotto"] = " ".join(_kelimeler(metin)) or metin  # modelin tahmin ettiği katalog adı değil, müşterinin sözü
+        elif yanlis:
+            uyarilar.append(f"Possible wrong match: '{yanlis}' does not look like {katalog[kod]['prodotto']}; needs a human check.")
+            s["codice_prodotto"], s["in_catalogo"], s["prodotto"] = None, False, yanlis
+        elif kod and kod not in katalog:
             uyarilar.append(f"Model returned a code that is not in the catalog ({kod}); code removed.")
             s["codice_prodotto"], s["in_catalogo"] = None, False
         elif kod:
@@ -183,13 +278,20 @@ def dogrula(sonuc, katalog, mesaj=None, bugun=None):
                     s["quantita"] = int(s["quantita"])
             except (TypeError, ValueError):
                 s["quantita"] = None
-        if s["in_catalogo"] is False:
+        if s["in_catalogo"] is False and not (grup or yanlis):
             uyarilar.append(f"Not in catalog: \"{s.get('testo_originale') or s.get('prodotto')}\" (not added to the order, needs a human check).")
-        if s.get("quantita") is None:
+        if s.get("quantita") is None and s.get("codice_prodotto"):
             uyarilar.append(f"Quantity missing: {s.get('prodotto')}.")
-    if any(s.get("quantita") is None for s in sonuc.get("righe", [])) and not sonuc.get("domanda_chiarimento"):
-        sonuc["domanda_chiarimento"] = "Potrebbe indicarci le quantità mancanti? Grazie!"
-        uyarilar.append("Quantity was missing and the model asked nothing; the validator added a question.")
+    # Eksik miktar sorusu kodla kurulur: tüm ürünler tek soruda, dilbilgisi sabit kalıpta
+    eksik = [_kisa_ad(s["prodotto"]) for s in sonuc.get("righe", []) if s.get("codice_prodotto") and s.get("quantita") is None]
+    if eksik:
+        sorular.append(f"Quante unità desidera di: {', '.join(eksik)}?")
+    if sorular:
+        sonuc["domanda_chiarimento"] = " ".join(sorular)
+    elif not sonuc.get("righe"):
+        sonuc["domanda_chiarimento"] = SIPARISSIZ_SORU  # modelin sipariş dışı mesajdaki sorusu uydurma olabiliyor
+    if mesaj is not None:
+        sonuc["note"] = not_cikar(mesaj, sonuc.get("note"))
     if not sonuc.get("righe"):
         sonuc["data_consegna"] = None  # sipariş yoksa teslim de yok
     elif mesaj is not None and bugun is not None:
